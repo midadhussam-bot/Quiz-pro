@@ -3,7 +3,7 @@
   "short_name": "بنك الأسئلة",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "./quiz-app-pro.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0D0D24",
