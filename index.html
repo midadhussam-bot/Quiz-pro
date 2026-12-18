@@ -3,31 +3,38 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F6F5F1">
+<meta name="theme-color" content="#F4F3FB">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="بنك الأسئلة">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>مبادئ عمل الحواسيب — بنك الأسئلة والاختبارات</title>
-<meta name="description" content="تطبيق تدريبي تفاعلي لمادة عملي مبادئ عمل الحواسيب — كلية الهندسة المعلوماتية، جامعة حلب (195 سؤالاً).">
+<meta name="description" content="تطبيق تدريبي تفاعلي لمادة عملي مبادئ عمل الحواسيب — كلية الهندسة المعلوماتية (195 سؤالاً).">
 <style>
   :root {
-    /* Warm Paper & Deep Slate-Petrol Palette (Editorial, Calm, Non-AI) */
-    --bg: #F6F5F1;
+    /* Palette matched to the app icon: deep indigo, violet, cyan */
+    --bg: #F4F3FB;
     --surface: #FFFFFF;
-    --surface-2: #EFEDE7;
-    --surface-hover: #F2F4F3;
-    --ink: #172026;
-    --ink-2: #4A555C;
-    --ink-3: #7A868E;
-    --line: #E2E0D8;
-    --line-strong: #CECCC2;
+    --surface-2: #ECEAF7;
+    --surface-hover: #F1F0FA;
+    --ink: #1A1838;
+    --ink-2: #4B4A6E;
+    --ink-3: #7C7B9C;
+    --line: #E1DFF0;
+    --line-strong: #CBC8E3;
 
-    --brand: #1D3E4A;
-    --brand-hover: #142D36;
-    --brand-soft: #E8F0F2;
-    --brand-ink: #17343F;
+    --brand: #5B3FD0;
+    --brand-hover: #4A31B5;
+    --brand-soft: #EEEAFD;
+    --brand-ink: #3B2896;
 
-    --accent: #A97D32;
-    --accent-soft: #F7EFE0;
-    --accent-ink: #6D4E18;
+    --accent: #0E8FA6;
+    --accent-soft: #E3F6F9;
+    --accent-ink: #0A5F70;
+
+    --warn: #B7791F;
+    --warn-soft: #FBF1DE;
+    --warn-ink: #7A4E0E;
 
     --ok: #1E6E46;
     --ok-soft: #E8F5EE;
@@ -38,11 +45,11 @@
     --err-ink: #7F1D23;
     --err-line: #EBC3C7;
 
-    --chrome: rgba(246, 245, 241, 0.88);
+    --chrome: rgba(244, 243, 251, 0.88);
     --nav-bg: rgba(255, 255, 255, 0.92);
-    --shadow-xs: 0 1px 2px rgba(23, 32, 38, 0.04);
-    --shadow-sm: 0 2px 10px rgba(23, 32, 38, 0.05);
-    --shadow-nav: 0 -1px 0 var(--line), 0 -6px 20px rgba(23, 32, 38, 0.04);
+    --shadow-xs: 0 1px 2px rgba(26, 24, 56, 0.05);
+    --shadow-sm: 0 2px 10px rgba(26, 24, 56, 0.07);
+    --shadow-nav: 0 -1px 0 var(--line), 0 -6px 20px rgba(26, 24, 56, 0.05);
 
     --r-xl: 18px;
     --r-lg: 14px;
@@ -53,39 +60,44 @@
   }
 
   [data-theme="dark"] {
-    --bg: #111417;
-    --surface: #181D21;
-    --surface-2: #21282D;
-    --surface-hover: #1E262B;
-    --ink: #EDF0F2;
-    --ink-2: #A2AEB6;
-    --ink-3: #707E87;
-    --line: #262F36;
-    --line-strong: #36434C;
+    color-scheme: dark;
+    --bg: #0D0D24;
+    --surface: #151534;
+    --surface-2: #1E1E47;
+    --surface-hover: #1A1A3E;
+    --ink: #EEEDFB;
+    --ink-2: #B0AFD6;
+    --ink-3: #8180AA;
+    --line: #272756;
+    --line-strong: #38387A;
 
-    --brand: #5FA3B8;
-    --brand-hover: #73B4C7;
-    --brand-soft: #182930;
-    --brand-ink: #9DD0DF;
+    --brand: #A98BF7;
+    --brand-hover: #BBA3FA;
+    --brand-soft: #221B4E;
+    --brand-ink: #CDBCFB;
 
-    --accent: #D1A654;
-    --accent-soft: #292216;
-    --accent-ink: #EBC882;
+    --accent: #4FD8E8;
+    --accent-soft: #0F2A3C;
+    --accent-ink: #8FEAF3;
+
+    --warn: #F0B35A;
+    --warn-soft: #2D2314;
+    --warn-ink: #F6CF8E;
 
     --ok: #3AA76D;
-    --ok-soft: #13281E;
+    --ok-soft: #0F2B2A;
     --ok-ink: #8CE0B3;
 
-    --err: #E05C64;
-    --err-soft: #2D171A;
-    --err-ink: #F5A3A8;
-    --err-line: #57292E;
+    --err: #E86A8A;
+    --err-soft: #2E1428;
+    --err-ink: #F7A8BC;
+    --err-line: #5A2A4A;
 
-    --chrome: rgba(17, 20, 23, 0.88);
-    --nav-bg: rgba(24, 29, 33, 0.94);
-    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
-    --shadow-sm: 0 3px 12px rgba(0, 0, 0, 0.28);
-    --shadow-nav: 0 -1px 0 var(--line), 0 -8px 24px rgba(0, 0, 0, 0.35);
+    --chrome: rgba(13, 13, 36, 0.88);
+    --nav-bg: rgba(21, 21, 52, 0.94);
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-sm: 0 3px 14px rgba(0, 0, 0, 0.4);
+    --shadow-nav: 0 -1px 0 var(--line), 0 -8px 24px rgba(0, 0, 0, 0.45);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -186,7 +198,7 @@
 
   /* Editorial Overview Strip (Replaces Generic AI Hero Gradient) */
   .overview {
-    background: var(--surface);
+    background: linear-gradient(160deg, var(--surface) 35%, var(--brand-soft));
     border: 1px solid var(--line);
     border-radius: var(--r-xl);
     padding: 16px;
@@ -227,7 +239,8 @@
     font-weight: 700;
     cursor: pointer;
     white-space: nowrap;
-    max-width: 170px;
+    flex: none;
+    max-width: 190px;
     overflow: hidden;
     text-overflow: ellipsis;
   }
@@ -251,7 +264,7 @@
   .thin-fill {
     height: 100%;
     width: 0%;
-    background: var(--brand);
+    background: linear-gradient(90deg, var(--brand), var(--accent));
     border-radius: 99px;
     transition: width 0.3s ease;
   }
@@ -375,6 +388,9 @@
     align-items: center;
     margin-bottom: 14px;
   }
+  .pills .pill { flex: 1 1 auto; text-align: center; }
+  .app-ic { width: 46px; height: 46px; border-radius: 12px; flex: none; box-shadow: var(--shadow-sm); }
+  [data-theme="dark"] .btn-primary { box-shadow: 0 6px 20px rgba(169, 139, 247, 0.28); }
   .pill {
     padding: 6px 13px;
     border-radius: 999px;
@@ -393,27 +409,29 @@
     border-color: var(--brand);
     color: #fff;
   }
-  [data-theme="dark"] .pill.active { color: #0E1518; }
+  [data-theme="dark"] .pill.active { color: #0C0C22; }
   .custom-num { width: 86px !important; padding: 6px 10px !important; font-size: 0.85rem !important; }
 
   /* Quick Option Chips */
   .qopts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 14px;
   }
+  .qopts .span2 { grid-column: 1 / -1; }
   .qopt {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    padding: 6px 11px;
-    border-radius: var(--r-sm);
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 8px;
+    border-radius: var(--r-md);
     border: 1px solid var(--line);
     background: var(--bg);
     color: var(--ink-3);
     font-family: inherit;
-    font-size: 0.8rem;
+    font-size: 0.84rem;
     font-weight: 700;
     cursor: pointer;
     transition: all 0.14s;
@@ -456,7 +474,7 @@
   .btn:disabled { opacity: 0.42; cursor: not-allowed; transform: none; }
   .btn-primary { background: var(--brand); color: #fff; width: 100%; }
   .btn-primary:hover:not(:disabled) { background: var(--brand-hover); }
-  [data-theme="dark"] .btn-primary { color: #0C1418; }
+  [data-theme="dark"] .btn-primary { color: #0C0C22; }
   .btn-soft { background: var(--brand-soft); color: var(--brand-ink); border-color: transparent; }
   .btn-soft:hover:not(:disabled) { opacity: 0.88; }
   .btn-outline { background: var(--surface); color: var(--ink); border-color: var(--line-strong); }
@@ -604,7 +622,7 @@
     background: var(--brand);
     border-color: var(--brand);
   }
-  [data-theme="dark"] .topic-item.on .chk { color: #0C1418; }
+  [data-theme="dark"] .topic-item.on .chk { color: #0C0C22; }
   .topic-body { flex: 1; min-width: 0; }
   .topic-title { font-size: 0.89rem; font-weight: 700; color: var(--ink); line-height: 1.35; }
   .topic-sub {
@@ -696,7 +714,7 @@
     font-weight: 800;
   }
   .pct-tag.hi { background: var(--ok-soft); color: var(--ok-ink); }
-  .pct-tag.mid { background: var(--accent-soft); color: var(--accent-ink); }
+  .pct-tag.mid { background: var(--warn-soft); color: var(--warn-ink); }
   .pct-tag.lo { background: var(--err-soft); color: var(--err-ink); }
   .hist-raw { display: block; font-size: 0.77rem; color: var(--ink-3); font-weight: 700; text-align: center; margin-top: 2px; }
 
@@ -803,7 +821,7 @@
     font-weight: 700;
     color: var(--ink-2);
   }
-  .stat-pill.warn { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-ink); }
+  .stat-pill.warn { background: var(--warn-soft); border-color: var(--warn); color: var(--warn-ink); }
   .stat-pill.danger {
     background: var(--err-soft);
     border-color: var(--err);
@@ -864,7 +882,7 @@
   }
   .chip.done { background: var(--ok-soft); border-color: var(--ok); color: var(--ok-ink); }
   .chip.active { background: var(--brand); border-color: var(--brand); color: #fff; }
-  [data-theme="dark"] .chip.active { color: #0C1418; }
+  [data-theme="dark"] .chip.active { color: #0C0C22; }
 
   /* Question Cards (Clean Editorial Typography) */
   .sec-head {
@@ -988,7 +1006,7 @@
     border-color: var(--brand);
     color: #fff;
   }
-  [data-theme="dark"] .opt-btn.selected .opt-dot { color: #0C1418; }
+  [data-theme="dark"] .opt-btn.selected .opt-dot { color: #0C0C22; }
   .opt-btn.opt-correct {
     border-color: var(--ok);
     background: var(--ok-soft);
@@ -1295,9 +1313,13 @@
     <section id="pane-quiz" class="tab-pane">
       <div class="overview">
         <div class="overview-top">
-          <div>
-            <div class="course-kicker">جامعة حلب — الهندسة المعلوماتية (2026)</div>
+          <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+            <img class="app-ic" src="icon-192.png" alt="" width="46" height="46">
+            <div>
+            <div class="course-kicker">الهندسة المعلوماتية (2026)</div>
             <h1>عملي مبادئ عمل الحواسيب</h1>
+            <div id="home-credit" class="hidden" style="font-size:0.78rem;color:var(--ink-3);margin-top:3px;"></div>
+            </div>
           </div>
           <button type="button" id="banner-student-pill" class="profile-chip" onclick="switchTab('settings')">
             <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
@@ -1355,6 +1377,7 @@
           <input type="number" id="limit-custom" class="custom-num hidden" min="1" max="195" value="25" oninput="onCustomLimit()">
         </div>
 
+        <label class="field-lbl">العرض والترتيب</label>
         <div class="qopts">
           <button type="button" id="qc-shq" class="qopt on" onclick="toggleQuickOpt('opt-shuffle')">
             <svg class="ic ic-sm" viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
@@ -1364,13 +1387,17 @@
             <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
             <span>خلط الخيارات</span>
           </button>
-          <button type="button" id="qc-pg" class="qopt on" onclick="toggleQuickOpt('opt-paged')">
+          <button type="button" id="qc-pg" class="qopt on span2" onclick="toggleQuickOpt('opt-paged')">
             <svg class="ic ic-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
             <span>10 أسئلة/صفحة</span>
           </button>
+        </div>
+
+        <label class="field-lbl">المؤقت</label>
+        <div class="qopts">
           <button type="button" id="qc-tm" class="qopt" onclick="toggleQuickOpt('opt-timer')">
             <svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg>
-            <span>مؤقت تنازلي</span>
+            <span>مؤقت إجمالي</span>
           </button>
           <button type="button" id="qc-qt" class="qopt" onclick="toggleQuickOpt('opt-qtimer')">
             <svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg>
@@ -1599,7 +1626,7 @@
             <small>سؤال واحد في الصفحة، وعند انتهاء وقته ينتقل تلقائياً للتالي دون رجوع (يُلغي المؤقت الإجمالي)</small>
           </div>
           <label class="switch">
-            <input type="checkbox" id="opt-qtimer" onchange="syncAllPrefsUI()">
+            <input type="checkbox" id="opt-qtimer" onchange="exclTimer('opt-qtimer');syncAllPrefsUI()">
             <span class="switch-track"></span>
           </label>
           <div id="qtimer-sub" class="timer-inline hidden" style="width:100%;margin:8px 0 0;">
@@ -1613,7 +1640,7 @@
             <small>تسليم تلقائي عند انتهاء الوقت المحدد</small>
           </div>
           <label class="switch">
-            <input type="checkbox" id="opt-timer" onchange="syncAllPrefsUI()">
+            <input type="checkbox" id="opt-timer" onchange="exclTimer('opt-timer');syncAllPrefsUI()">
             <span class="switch-track"></span>
           </label>
           <div id="timer-sub" class="timer-inline hidden" style="width:100%;margin:8px 0 0;">
@@ -1631,6 +1658,13 @@
 <input type="number" id="opt-timer-custom" class="custom-num hidden" min="1" value="30" oninput="syncTimerPreset('settings')" title="بالثواني">
           </div>
         </div>
+      </div>
+
+      <div class="sec-label"><span>تثبيت التطبيق</span></div>
+      <div class="sheet">
+        <p style="font-size:0.84rem;color:var(--ink-2);margin-bottom:10px;">ثبّته على شاشة جهازك ليعمل كتطبيق وبدون إنترنت بعد أول فتح.</p>
+        <button type="button" id="install-btn" class="btn btn-primary btn-sm hidden" style="width:auto;" onclick="installApp()">تثبيت الآن</button>
+        <p id="install-hint" style="font-size:0.8rem;color:var(--ink-3);">أندرويد/كروم: قائمة ⋮ ← «تثبيت التطبيق». آيفون/سفاري: زر المشاركة ← «إضافة إلى الشاشة الرئيسية».</p>
       </div>
 
       <div class="sec-label"><span>البيانات المحفوظة محلياً</span></div>
@@ -1750,10 +1784,15 @@ const TAB_META={
 const SVG_MOON='<svg class="ic" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
 const SVG_SUN='<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
 const SVG_BM='<svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>';
+const SVG_FLAG='<svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M4 22V4"/><path d="M4 4h13l-2 4 2 4H4"/></svg>';
 const SVG_CHK='<svg class="ic ic-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>';
 const SVG_X='<svg class="ic ic-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
 const SVG_CHEV='<svg class="ic ic-sm lec-chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>';
 const SVG_CLK='<svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>';
+
+/* إعدادات المطوّر: اكتب اسمك ورقم واتساب لاستقبال البلاغات (بالصيغة الدولية بدون + أو أصفار، مثال: 963912345678) */
+const APP_AUTHOR="حسام حمامي";
+const REPORT_WA="963959360926";
 
 const K_HIST="comp_principles_quiz_history_v1";
 const K_PROF="comp_principles_quiz_profile_v2";
@@ -1892,7 +1931,7 @@ function applyTheme(t){
   const d=$("opt-dark");
   if(d)d.checked=curTheme==="dark";
   const mt=document.querySelector('meta[name="theme-color"]');
-  if(mt)mt.setAttribute("content",curTheme==="dark"?"#111417":"#F6F5F1");
+  if(mt)mt.setAttribute("content",curTheme==="dark"?"#0D0D24":"#F4F3FB");
 }
 function toggleTheme(){applyTheme(curTheme==="dark"?"light":"dark");savePrefs();}
 function toggleThemeFromSettings(){applyTheme($("opt-dark").checked?"dark":"light");savePrefs();}
@@ -1958,10 +1997,15 @@ function syncAllPrefsUI(silent){
   $("quick-timer-box").classList.toggle("hidden",!tOn);
   if(!silent)savePrefs();
 }
+function exclTimer(id){
+  if(id==="opt-timer"&&$("opt-timer").checked)$("opt-qtimer").checked=false;
+  if(id==="opt-qtimer"&&$("opt-qtimer").checked)$("opt-timer").checked=false;
+}
 function toggleQuickOpt(id){
   const el=$(id);
   if(!el)return;
   el.checked=!el.checked;
+  exclTimer(id);
   syncAllPrefsUI();
 }
 function syncQSec(src){
@@ -2140,7 +2184,21 @@ function updateSmartBadges(){
 
 function renderBookmarkBtn(num){
   const isOn=starredSet.has(num);
-  return '<button type="button" class="bm-btn'+(isOn?' on':'')+'" onclick="toggleStar('+num+',this)">'+SVG_BM+'<span>'+(isOn?'محفوظ':'حفظ')+'</span></button>';
+  return '<span style="display:inline-flex;gap:6px;flex:none;"><button type="button" class="bm-btn" onclick="reportQuestion('+num+')">'+SVG_FLAG+'<span>إبلاغ</span></button><button type="button" class="bm-btn'+(isOn?' on':'')+'" onclick="toggleStar('+num+',this)">'+SVG_BM+'<span>'+(isOn?'محفوظ':'حفظ')+'</span></button></span>';
+}
+
+function reportQuestion(num){
+  const q=Q_MAP[num];
+  if(!q)return;
+  const nm=($("student-name").value||"").trim();
+  const txt="ملاحظة على السؤال س"+num+" (بنك مبادئ عمل الحواسيب)\n«"+q.q.slice(0,90)+(q.q.length>90?"…":"")+"»\nالملاحظة: \n"+(nm?"— "+nm:"");
+  if(REPORT_WA){
+    window.open("https://wa.me/"+REPORT_WA+"?text="+encodeURIComponent(txt),"_blank");
+  }else if(navigator.share){
+    navigator.share({text:txt}).catch(function(){});
+  }else{
+    window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank");
+  }
 }
 
 function toggleStar(num,btnEl){
@@ -2920,7 +2978,7 @@ function submitQuiz(force,timedOut){
 
   const circ=263.89;
   const ring=$("res-ring");
-  ring.style.stroke=pn>=80?"var(--ok)":(pn>=60?"var(--accent)":"var(--err)");
+  ring.style.stroke=pn>=80?"var(--ok)":(pn>=60?"var(--warn)":"var(--err)");
   ring.style.strokeDashoffset=String(circ-(circ*pn/100));
 
   const weak=secOrder.slice().sort(function(a,b){return a.score/a.total-b.score/b.total;})[0];
@@ -2936,7 +2994,7 @@ function submitQuiz(force,timedOut){
     const p=Math.round(st.score/st.total*100);
     return '<div class="sec-stat">'
       +'<div class="sec-stat-top"><strong>'+formatBiDi(st.title)+'</strong><span>'+st.score+'/'+st.total+'</span></div>'
-      +'<div class="thin-track"><div class="thin-fill" style="width:'+p+'%;background:'+(p>=80?'var(--ok)':(p>=60?'var(--accent)':'var(--err)'))+';"></div></div>'
+      +'<div class="thin-track"><div class="thin-fill" style="width:'+p+'%;background:'+(p>=80?'var(--ok)':(p>=60?'var(--warn)':'var(--err)'))+';"></div></div>'
     +'</div>';
   }).join("");
   $("btn-retry").classList.toggle("hidden",score===totalQ);
@@ -3013,7 +3071,7 @@ function shareWhatsApp(){
   if(!lastResultSummary)return;
   const r=lastResultSummary;
   const d=r.secStats.map(function(s){return "- "+s.title+": "+s.score+"/"+s.total;}).join("\n");
-  const m="نتيجة اختبار عملي مبادئ عمل الحواسيب (2026)\nالطالب: "+r.name+(r.id?" ("+r.id+")":"")+"\nالدرجة: "+r.score+" من "+r.total+" ("+r.pct+"%)\nالتقدير: "+r.grade+"\n"+d;
+  const m="نتيجة اختبار عملي مبادئ عمل الحواسيب (2026)\nالطالب: "+r.name+(r.id?" ("+r.id+")":"")+"\nالدرجة: "+r.score+" من "+r.total+" ("+r.pct+"%)\nالتقدير: "+r.grade+"\n"+d+(APP_AUTHOR?"\nإعداد: "+APP_AUTHOR:"");
   window.open("https://wa.me/?text="+encodeURIComponent(m),"_blank");
 }
 
@@ -3121,6 +3179,29 @@ function renderBank(){
 window.addEventListener("pagehide",function(){
   if(!$("screen-exam").classList.contains("hidden"))saveAutosave();
 });
+
+/* Install & PWA */
+let deferredPrompt=null;
+window.addEventListener("beforeinstallprompt",function(e){
+  e.preventDefault();
+  deferredPrompt=e;
+  const b=$("install-btn");
+  if(b)b.classList.remove("hidden");
+});
+function installApp(){
+  if(!deferredPrompt)return;
+  deferredPrompt.prompt();
+  deferredPrompt=null;
+  $("install-btn").classList.add("hidden");
+}
+if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){
+  window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});
+}
+if(APP_AUTHOR){
+  const ac=$("home-credit");
+  ac.textContent="إعداد: "+APP_AUTHOR;
+  ac.classList.remove("hidden");
+}
 
 /* Boot */
 loadInitState();
