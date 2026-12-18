@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<!-- © 2026 حسام حمامي — جميع الحقوق محفوظة -->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>إدارة الأسئلة</title>
+<style>
+  :root{--bg:#F4F3FB;--surface:#fff;--s2:#ECEAF7;--ink:#1A1838;--ink2:#4B4A6E;--ink3:#7C7B9C;--line:#E1DFF0;--brand:#5B3FD0;--brand-soft:#EEEAFD;--ok:#1E6E46;--ok-soft:#E8F5EE;--err:#B22C34;--err-soft:#FBECEE;--warn:#7A4E0E;--warn-soft:#FBF1DE;color-scheme:light}
+  @media (prefers-color-scheme:dark){:root{--bg:#0D0D24;--surface:#151534;--s2:#1E1E47;--ink:#EEEDFB;--ink2:#B0AFD6;--ink3:#8180AA;--line:#272756;--brand:#A98BF7;--brand-soft:#221B4E;--ok:#3AA76D;--ok-soft:#0F2B2A;--err:#E86A8A;--err-soft:#2E1428;--warn:#F6CF8E;--warn-soft:#2D2314;color-scheme:dark}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;line-height:1.6;padding-bottom:40px}
+  header{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);padding:12px 16px}
+  header h1{margin:0;font-size:1.05rem}
+  header small{color:var(--ink3);font-size:0.78rem}
+  .tabs{display:flex;gap:6px;margin-top:10px}
+  .tab{flex:1;padding:8px 4px;border:1px solid var(--line);background:var(--bg);color:var(--ink2);border-radius:10px;font:inherit;font-weight:700;font-size:0.85rem;cursor:pointer}
+  .tab.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  @media (prefers-color-scheme:dark){.tab.on{color:#0C0C22}}
+  main{padding:14px 16px;max-width:760px;margin:0 auto}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+  .row{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
+  .badge{display:inline-block;background:var(--brand-soft);color:var(--brand);border-radius:8px;padding:1px 8px;font-size:0.76rem;font-weight:700;margin-left:6px}
+  .meta{color:var(--ink3);font-size:0.76rem}
+  .txt{margin:6px 0 0;font-size:0.92rem}
+  input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+  textarea{min-height:84px;resize:vertical}
+  label{display:block;font-size:0.82rem;font-weight:700;color:var(--ink2);margin:12px 0 5px}
+  .btn{font:inherit;font-weight:700;font-size:0.85rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 12px;cursor:pointer}
+  .btn.p{background:var(--brand);border-color:var(--brand);color:#fff}
+  @media (prefers-color-scheme:dark){.btn.p{color:#0C0C22}}
+  .btn.d{color:var(--err);border-color:var(--err)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .acts{display:flex;gap:6px;flex:none}
+  .filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+  .filters input{grid-column:1/-1}
+  .opt{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+  .opt input[type=radio]{width:auto;flex:none;accent-color:var(--brand)}
+  .note{border-radius:10px;padding:9px 12px;font-size:0.85rem;margin-bottom:10px}
+  .note.err{background:var(--err-soft);color:var(--err)}
+  .note.warn{background:var(--warn-soft);color:var(--warn)}
+  .note.ok{background:var(--ok-soft);color:var(--ok)}
+  .deleted .txt{text-decoration:line-through;opacity:.6}
+  ol{padding-inline-start:20px;margin:6px 0;font-size:0.88rem}
+  pre{background:var(--s2);border-radius:10px;padding:10px;max-height:220px;overflow:auto;font-size:0.72rem;direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-all}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <h1>إدارة بنك الأسئلة</h1>
+  <small id="stats"></small>
+  <div class="tabs">
+    <button class="tab on" data-v="list" onclick="show('list')">الأسئلة</button>
+    <button class="tab" data-v="edit" onclick="newQ()">+ إضافة</button>
+    <button class="tab" data-v="trash" onclick="show('trash')">المحذوفة</button>
+    <button class="tab" data-v="pub" onclick="show('pub')">النشر</button>
+  </div>
+</header>
+<main id="main"></main>
+
+<script src="questions.js"></script>
+<script>
+const $=function(i){return document.getElementById(i);};
+const esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});};
+const KEY="qb_admin_draft_v1";
+const pub=window.QB;
+let data,view="list",editing=null,banner="",filt={t:"",g:"all"},flash="";
+
+function norm(d){
+  return {
+    version:d.version,updated:d.updated,nextNum:d.nextNum,lectures:d.lectures,
+    groups:d.groups.map(function(g){return {id:g.id,title:g.title,lec:g.lec};}),
+    questions:d.questions.map(function(q){
+      const o={num:q.num,g:q.g,ar:q.ar||1,q:q.q,options:q.options.slice(),correctIndex:q.correctIndex};
+      if(q.deleted)o.deleted=true;
+      return o;
+    })
+  };
+}
+function toFile(d){
+  const n=norm(d);
+  return "/* بنك الأسئلة — يُحرَّر من admin.html ثم يُلصق هنا */\nwindow.QB={\n\"version\":"+n.version+",\n\"updated\":"+JSON.stringify(n.updated)+",\n\"nextNum\":"+n.nextNum+",\n\"lectures\":"+JSON.stringify(n.lectures)+",\n\"groups\":[\n"+n.groups.map(function(g){return "  "+JSON.stringify(g);}).join(",\n")+"\n],\n\"questions\":[\n"+n.questions.map(function(q){return "  "+JSON.stringify(q);}).join(",\n")+"\n]\n};\n";
+}
+function saveDraft(){try{localStorage.setItem(KEY,JSON.stringify({baseVersion:pub.version,data:data}));}catch(e){}}
+function active(){return data.questions.filter(function(q){return !q.deleted;});}
+function dnMap(){const m={};active().forEach(function(q,i){m[q.num]=i+1;});return m;}
+function gTitle(id){const g=data.groups.find(function(x){return x.id===id;});return g?g.title:"—";}
+function nrm(t){return String(t).replace(/[\u064B-\u065F\u0640]/g,"").replace(/\s+/g," ").trim();}
+
+function validate(d){
+  const errs=[],warns=[],seen={},texts={};
+  d.questions.forEach(function(q){
+    const L="السؤال #"+q.num;
+    if(seen[q.num])errs.push(L+": رقم مكرر");seen[q.num]=1;
+    if(!q.q||!String(q.q).trim())errs.push(L+": نص السؤال فارغ");
+    if(!Array.isArray(q.options)||q.options.length!==4)errs.push(L+": يجب أن يكون له 4 خيارات");
+    else{
+      if(q.options.some(function(o){return !String(o).trim();}))errs.push(L+": خيار فارغ");
+      if(new Set(q.options.map(nrm)).size!==4)errs.push(L+": خيارات مكررة");
+    }
+    if(!(q.correctIndex>=0&&q.correctIndex<=3)||q.correctIndex%1!==0)errs.push(L+": لم يُحدَّد جواب صحيح");
+    if(!d.groups.some(function(g){return g.id===q.g;}))errs.push(L+": فقرة غير موجودة");
+    if(!q.deleted){
+      const k=nrm(q.q);
+      if(texts[k])warns.push(L+" يشبه نصه السؤال #"+texts[k]);else texts[k]=q.num;
+    }
+    if(q.num>=d.nextNum)errs.push(L+": الرقم أكبر من nextNum");
+  });
+  return {errs:errs,warns:warns};
+}
+
+function init(){
+  if(!pub||!pub.questions){$("main").innerHTML='<div class="note err">تعذّر تحميل questions.js</div>';return;}
+  data=JSON.parse(JSON.stringify(pub));
+  try{
+    const d=JSON.parse(localStorage.getItem(KEY)||"null");
+    if(d&&d.data){
+      if(JSON.stringify(norm(d.data))===JSON.stringify(norm(pub))){localStorage.removeItem(KEY);}
+      else if(d.baseVersion===pub.version){data=d.data;banner="draft";}
+      else{localStorage.removeItem(KEY);banner="stale";}
+    }
+  }catch(e){}
+  render();
+}
+function show(v){
+  view=v;editing=null;flash="";
+  document.querySelectorAll(".tab").forEach(function(b){b.classList.toggle("on",b.dataset.v===v);});
+  render();
+}
+function resetDraft(){
+  if(!confirm("تجاهل كل التعديلات غير المنشورة والعودة للنسخة المنشورة؟"))return;
+  localStorage.removeItem(KEY);data=JSON.parse(JSON.stringify(pub));banner="";render();
+}
+
+function render(){
+  const act=active().length,del=data.questions.length-act;
+  $("stats").textContent=act+" سؤالاً فعّالاً · "+del+" محذوف · النسخة "+data.version+" · "+data.updated;
+  let h="";
+  if(banner==="draft")h+='<div class="note warn">لديك تعديلات غير منشورة محفوظة على هذا الجهاز. <button class="btn" onclick="resetDraft()">تجاهلها</button></div>';
+  if(banner==="stale")h+='<div class="note warn">كانت هناك مسودة أقدم من النسخة المنشورة فتم تجاهلها.</div>';
+  if(flash)h+='<div class="note ok">'+esc(flash)+'</div>';
+  if(view==="list"||view==="trash")h+=renderList(view==="trash");
+  else if(view==="edit")h+=renderEditor();
+  else if(view==="pub")h+=renderPub();
+  $("main").innerHTML=h;
+}
+
+function renderList(trash){
+  const dm=dnMap(),t=nrm(filt.t);
+  const list=data.questions.filter(function(q){
+    if(!!q.deleted!==trash)return false;
+    if(filt.g!=="all"&&String(q.g)!==filt.g)return false;
+    if(t&&nrm(q.q+" "+q.options.join(" ")+" "+q.num+" "+(dm[q.num]||"")).indexOf(t)<0)return false;
+    return true;
+  });
+  let h='';
+  if(!trash){
+    h+='<div class="filters"><input type="search" id="f-t" placeholder="بحث بالنص أو بالرقم…" value="'+esc(filt.t)+'" oninput="filt.t=this.value;render();document.getElementById(\'f-t\').focus()">';
+    h+='<select onchange="filt.g=this.value;render()"><option value="all">كل الفقرات</option>'+data.groups.map(function(g){return '<option value="'+g.id+'"'+(String(g.id)===filt.g?' selected':'')+'>'+esc(g.title)+'</option>';}).join("")+'</select></div>';
+  }
+  if(!list.length)return h+'<div class="note warn">'+(trash?"لا توجد أسئلة محذوفة.":"لا نتائج.")+'</div>';
+  h+=list.map(function(q){
+    return '<div class="card'+(trash?' deleted':'')+'"><div class="row"><div><span class="badge">'+(trash?'#'+q.num:'س '+dm[q.num])+'</span><span class="meta">#'+q.num+' · '+esc(gTitle(q.g))+'</span></div>'
+      +'<div class="acts">'+(trash?'<button class="btn" onclick="restoreQ('+q.num+')">استرجاع</button>':'<button class="btn" onclick="editQ('+q.num+')">تعديل</button><button class="btn d" onclick="delQ('+q.num+')">حذف</button>')+'</div></div>'
+      +'<p class="txt">'+esc(q.q)+'</p><div class="meta">✓ '+esc(q.options[q.correctIndex])+'</div></div>';
+  }).join("");
+  return h;
+}
+
+function newQ(){
+  editing={isNew:true,num:null,g:data.groups[0].id,q:"",options:["","","",""],correctIndex:-1,orig:null};
+  view="edit";flash="";
+  document.querySelectorAll(".tab").forEach(function(b){b.classList.toggle("on",b.dataset.v==="edit");});
+  render();window.scrollTo(0,0);
+}
+function editQ(n){
+  const q=data.questions.find(function(x){return x.num===n;});
+  editing={isNew:false,num:n,g:q.g,q:q.q,options:q.options.slice(),correctIndex:q.correctIndex,orig:q.options[q.correctIndex]};
+  view="edit";flash="";
+  document.querySelectorAll(".tab").forEach(function(b){b.classList.toggle("on",b.dataset.v==="edit");});
+  render();window.scrollTo(0,0);
+}
+function renderEditor(){
+  const e=editing;
+  let h='<div class="card"><strong>'+(e.isNew?'سؤال جديد':'تعديل السؤال #'+e.num)+'</strong>';
+  h+='<label>نص السؤال</label><textarea id="e-q">'+esc(e.q)+'</textarea>';
+  h+='<label>الخيارات (حدّد الجواب الصحيح بالدائرة)</label>';
+  for(let i=0;i<4;i++)h+='<div class="opt"><input type="radio" name="c" value="'+i+'"'+(e.correctIndex===i?' checked':'')+'><input type="text" id="e-o'+i+'" value="'+esc(e.options[i])+'" placeholder="الخيار '+(i+1)+'"></div>';
+  h+='<label>الفقرة / المحاضرة</label><select id="e-g">'+data.groups.map(function(g){return '<option value="'+g.id+'"'+(g.id===e.g?' selected':'')+'>'+esc(g.title)+'</option>';}).join("")+'</select>';
+  h+='<div id="e-msg"></div>';
+  h+='<div class="row" style="margin-top:14px"><button class="btn p" onclick="saveQ()">حفظ</button><button class="btn" onclick="show(\'list\')">إلغاء</button></div></div>';
+  return h;
+}
+function saveQ(){
+  const e=editing;
+  const q=$("e-q").value.trim(),opts=[0,1,2,3].map(function(i){return $("e-o"+i).value.trim();});
+  const r=document.querySelector('input[name="c"]:checked'),ci=r?parseInt(r.value,10):-1;
+  const g=parseInt($("e-g").value,10),msg=[];
+  if(!q)msg.push("نص السؤال فارغ");
+  if(opts.some(function(o){return !o;}))msg.push("يجب ملء الخيارات الأربعة");
+  else if(new Set(opts.map(nrm)).size!==4)msg.push("يوجد خياران متطابقان");
+  if(ci<0)msg.push("حدّد الجواب الصحيح");
+  if(msg.length){$("e-msg").innerHTML='<div class="note err" style="margin-top:12px">'+msg.map(esc).join("<br>")+'</div>';return;}
+  if(e.isNew){
+    const max=data.questions.reduce(function(a,x){return Math.max(a,x.num);},0);
+    const num=Math.max(data.nextNum,max+1);
+    data.questions.push({num:num,g:g,ar:1,q:q,options:opts,correctIndex:ci});
+    data.nextNum=num+1;
+    flash="أُضيف السؤال (#"+num+")";
+  }else{
+    const x=data.questions.find(function(z){return z.num===e.num;});
+    const changed=opts[ci]!==e.orig;
+    x.q=q;x.options=opts;x.correctIndex=ci;x.g=g;
+    if(changed)x.ar=(x.ar||1)+1;
+    flash="تم تعديل السؤال #"+e.num+(changed?" — تغيّر الجواب الصحيح فسيُعاد اختباره عند الطلاب":"");
+  }
+  saveDraft();view="list";editing=null;banner=banner||"draft";
+  document.querySelectorAll(".tab").forEach(function(b){b.classList.toggle("on",b.dataset.v==="list");});
+  render();window.scrollTo(0,0);
+}
+function delQ(n){
+  if(!confirm("حذف هذا السؤال؟ يمكنك استرجاعه من تبويب «المحذوفة».\nلن يُعاد استخدام رقمه."))return;
+  data.questions.find(function(x){return x.num===n;}).deleted=true;
+  flash="حُذف السؤال #"+n;saveDraft();banner=banner||"draft";render();
+}
+function restoreQ(n){
+  delete data.questions.find(function(x){return x.num===n;}).deleted;
+  flash="استُرجع السؤال #"+n;saveDraft();banner=banner||"draft";render();
+}
+
+function prepared(){
+  const d=norm(data);
+  const max=d.questions.reduce(function(a,x){return Math.max(a,x.num);},0);
+  d.nextNum=Math.max(d.nextNum,max+1);
+  d.version=pub.version+1;
+  d.updated=new Date().toISOString().slice(0,10);
+  return d;
+}
+function renderPub(){
+  const v=validate(data);
+  const changed=JSON.stringify(norm(data))!==JSON.stringify(norm(pub));
+  let h='';
+  if(v.errs.length)h+='<div class="note err"><strong>أخطاء تمنع النشر:</strong><ol>'+v.errs.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ol></div>';
+  if(v.warns.length)h+='<div class="note warn"><strong>تنبيهات:</strong><ol>'+v.warns.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ol></div>';
+  if(!v.errs.length)h+='<div class="note ok">الفحص الآلي سليم: '+active().length+' سؤالاً فعّالاً.'+(changed?'':' لا توجد تعديلات جديدة.')+'</div>';
+  h+='<div class="card"><strong>خطوات النشر</strong><ol><li>اضغط «نسخ الملف» (أو نزّله).</li><li>افتح <b>questions.js</b> في مستودع GitHub ← أيقونة القلم (Edit).</li><li>حدّد كل المحتوى والصقه مكانه ثم Commit changes.</li><li>بعد دقيقة يصل التحديث للطلاب تلقائياً.</li></ol>';
+  h+='<div class="row" style="margin-top:10px"><button class="btn p" '+(v.errs.length||!changed?'disabled':'')+' onclick="doCopy()">نسخ الملف</button><button class="btn" '+(v.errs.length||!changed?'disabled':'')+' onclick="doDownload()">تنزيل questions.js</button></div><div id="p-msg" style="margin-top:10px"></div></div>';
+  return h;
+}
+function checked(){
+  const d=prepared(),txt=toFile(d);
+  const back=Function("window",txt+";return window.QB;")({});
+  if(back.questions.length!==d.questions.length||JSON.stringify(norm(back))!==JSON.stringify(norm(d)))throw new Error("فشل الفحص الذاتي");
+  data=d;saveDraft();
+  return txt;
+}
+function doCopy(){
+  let txt;try{txt=checked();}catch(e){$("p-msg").innerHTML='<div class="note err">'+esc(e.message)+'</div>';return;}
+  const ok=function(){$("p-msg").innerHTML='<div class="note ok">تم النسخ (النسخة '+data.version+'). الصقه الآن في GitHub.</div>';$("stats").textContent=active().length+" سؤالاً فعّالاً · النسخة "+data.version;};
+  const fb=function(){const t=document.createElement("textarea");t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand("copy");ok();}catch(e){$("p-msg").innerHTML='<div class="note err">تعذّر النسخ، استخدم «تنزيل».</div>';}document.body.removeChild(t);};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(ok,fb);else fb();
+}
+function doDownload(){
+  let txt;try{txt=checked();}catch(e){$("p-msg").innerHTML='<div class="note err">'+esc(e.message)+'</div>';return;}
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/javascript"}));a.download="questions.js";document.body.appendChild(a);a.click();a.remove();
+  $("p-msg").innerHTML='<div class="note ok">تم التنزيل (النسخة '+data.version+').</div>';
+}
+init();
+</script>
+</body>
+</html>
