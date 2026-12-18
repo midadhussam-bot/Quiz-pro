@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0D0D24">
+<title>جارٍ التحويل…</title>
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0D0D24;color:#EEEDFB;font-family:system-ui,sans-serif;text-align:center}a{color:#8FEAF3}</style>
+</head>
+<body>
+<p id="m">جارٍ فتح بنك الأسئلة…</p>
+<script>
+(function(){
+  var dir=location.pathname.replace(/[^\/]*$/,"");
+  var tries=["index.html","quiz-app-pro.html"];
+  function go(u){location.replace(u+location.search+location.hash);}
+  (function next(i){
+    if(i>=tries.length){go(dir);return;}
+    var u=dir+tries[i];
+    if(location.pathname===u){next(i+1);return;}
+    fetch(u,{method:"HEAD",cache:"no-store"}).then(function(r){
+      if(r.ok)go(u);else next(i+1);
+    }).catch(function(){next(i+1);});
+  })(0);
+})();
+</script>
+</body>
+</html>
